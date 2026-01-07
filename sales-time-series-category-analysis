@@ -1,0 +1,59 @@
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+import os
+
+os.makedirs("charts", exist_ok=True)
+np.random.seed(42)
+
+dates = pd.date_range(start="2024-01-01", end="2024-05-31", freq="D")
+
+sales_data = pd.DataFrame({
+    "Date": dates,
+    "Sales": np.random.randint(18000, 30000, size=len(dates))
+})
+
+daily_sales = sales_data.groupby("Date")["Sales"].sum()
+
+plt.figure()
+daily_sales.plot(title="Sales Trend Over Time")
+plt.xlabel("Date")
+plt.ylabel("Sales")
+plt.tight_layout()
+plt.savefig("charts/sales_trend_over_time.png")
+plt.close()
+
+category_sales = pd.Series({
+    "Electronics": 40000,
+    "Clothing": 25000,
+    "Home & Kitchen": 20000,
+    "Sports": 15000
+})
+
+plt.figure()
+category_sales.plot(kind="bar", title="Sales by Category")
+plt.xlabel("Category")
+plt.ylabel("Total Sales")
+plt.tight_layout()
+plt.savefig("charts/sales_by_category.png")
+plt.close()
+
+plt.figure()
+category_sales.plot(
+    kind="pie",
+    autopct="%1.1f%%",
+    startangle=90,
+    title="Category Sales Distribution"
+)
+plt.ylabel("")
+plt.tight_layout()
+plt.savefig("charts/category_sales_distribution.png")
+plt.close()
+
+with open("summary.txt", "w") as file:
+    file.write("Sales Analysis Summary\n")
+    file.write(f"Total Sales: {category_sales.sum()}\n")
+    file.write(f"Top Performing Category: {category_sales.idxmax()}\n")
+
+print("Analysis completed successfully.")
